@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Marianna Ďurechová | IT Tester</title>
+  <meta name="description" content="IT testerka so skúsenosťami s webovým a embedded testovaním, automatizáciou, QA nástrojmi a spoluprácou v tíme aj so zákazníkom." />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Scroll restoration fix (Chrome) + odstránenie hash na load (aby stránka vždy začala hore) -->
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    if (location.hash) {
+      history.replaceState(null, document.title, location.pathname + location.search);
+    }
+  </script>
+
+  <!-- Minimal CSS doplnky (accessibility + drobnosti). Môžeš presunúť do styles.css -->
+  <style>
+    .skip-link{
+      position:absolute;
+      left:-999px;
+      top:10px;
+    }
+    .skip-link:focus{
+      left:10px;
+      z-index:9999;
+      background:#fff;
+      padding:8px 10px;
+      border-radius:12px;
+      border:1px solid rgba(0,0,0,.15);
+    }
+    .sr-only{
+      position:absolute;
+      width:1px;height:1px;
+      padding:0;margin:-1px;
+      overflow:hidden;clip:rect(0,0,0,0);
+      white-space:nowrap;border:0;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Skip link (profi accessibility) -->
+  <a class="skip-link" href="#o-mne">Preskočiť na obsah</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <div class="brand-name">Marianna Ďurechová</div>
+          <div class="brand-role">IT Tester</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Hlavná navigácia">
+        <a href="#o-mne">O mne</a>
+        <a href="#skusenosti">Skúsenosti</a>
+        <a href="#vzdelanie">Vzdelanie</a>
+        <a href="moje-naj.html">Moje naj</a>
+
+        <a href="https://www.linkedin.com/in/marianna-%C4%8Furechov%C3%A1-92a503163/"
+           target="_blank"
+           rel="noopener"
+           class="nav-linkedin"
+           title="LinkedIn profil"
+           aria-label="LinkedIn profil">
+          <svg class="linkedin-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor"
+              d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.22 8h4.56v16H.22zM8.48 8h4.37v2.18h.06c.61-1.15 2.1-2.36 4.33-2.36 4.63 0 5.49 3.05 5.49 7.02V24h-4.78v-7.53c0-1.8-.03-4.12-2.51-4.12-2.52 0-2.91 1.96-2.91 3.99V24H8.48z"/>
+          </svg>
+          <span class="sr-only">LinkedIn</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- SEK CIA 1: O MNE -->
+    <section id="o-mne" class="section">
+      <div class="container">
+        <div class="card hero">
+          <div class="hero-text">
+            <h1>Marianna Ďurechová</h1>
+
+            <p class="lead">Od roku 2018 pôsobím ako tester softvérových aplikácií. Moje skúsenosti zahŕňajú:</p>
+            <ul class="list">
+              <li>vodopádový a iteratívny model vývoja</li>
+              <li>manuálne testvovanie a automatizáciu základnej sady regresných testov</li>
+              <li>responzívne cross-platform testovanie webových aplikácií</li>
+              <li>validáciu a verifikáciu firmvéru</li>
+              <li>systémové testovanie zabezpečovacích zariadení</li>
+            </ul>
+
+            <p>
+              Zaujímajú ma možnosti využitia moderných nástrojov, vrátane AI, v každodennej práci vývojového tímu – výsledkom je táto webová stránka,
+              ktorú som začala tvoriť na kurze AjTyvIT a dokončila som ju pomocou AI.
+            </p>
+
+            <p>
+              Správne načúvanie potrebám a požiadavkám považujem za základ úspešnej spolupráce. Kvalitné dáta sú nevyhnutným predpokladom dobrej analýzy
+              a včasné testovanie prináša istotu pokroku, šetrí čas a prispieva k dobrej atmosfére v tíme 🙂
+            </p>
+          </div>
+
+          <figure class="hero-photo">
+            <div class="flip-card" tabindex="0" aria-label="Profilová karta">
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <img src="images/profile.jpg" alt="Profilová fotografia - Marianna Ďurechová" />
+                </div>
+
+                <div class="flip-back">
+                  <div class="avatar">
+                    <div class="avatar-photo">
+                      <img src="images/profile.jpg" alt="Avatar - Marianna Ďurechová" />
+                    </div>
+                    <div class="avatar-wave" aria-hidden="true">👋</div>
+                    <div class="avatar-text">Ahoj! Som Marianna</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-cta">
+              <a href="#skusenosti" class="btn">Pozrieť skúsenosti</a>
+              <a href="#vzdelanie" class="btn btn-ghost">Vzdelanie &amp; certifikácie</a>
+            </div>
+          </figure>
+        </div><!-- /.card.hero -->
+      </div><!-- /.container -->
+    </section>
+
+    <!-- SEK CIA 2: PRACOVNÉ SKÚSENOSTI -->
+   <section id="skusenosti" class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <h2>Pracovné skúsenosti v oblasti testingu</h2>
+      <p class="lead">
+        Testovanie vnímam ako spojenie technickej precíznosti, analytického myslenia a porozumenia používateľským potrebám.
+        Skúsenosti som získala na rôznorodých projektoch v oblasti webových aplikácií aj zabezpečovacích zariadení.
+      </p>
+    </div>
+
+    <!-- ✅ 2 karty vedľa seba -->
+    <div class="exp-grid">
+      <!-- ĽAVO: Aktivity -->
+      <article class="card exp-card">
+        <div class="exp-card__head">
+          <h3>Hlavné aktivity</h3>
+          <p class="muted">Čo robím v rámci QA/testing roly.</p>
+        </div>
+
+        <ul class="exp-list">
+          <li>Testovanie frontendových, backendových a firmvérových riešení so zameraním na funkčnosť, použiteľnosť a výkon.</li>
+          <li>Analýza testovateľnosti na základe technickej dokumentácie, UML modelov a požiadaviek zákazníka.</li>
+          <li>Tvorba, realizácia a údržba testovacích prípadov (integračné, regresné), príprava testovacích dát a prostredí.</li>
+          <li>Nahlasovanie, sledovanie a správa chýb v JIRA/TFS + spolupráca s vývojom a overovanie opráv.</li>
+          <li>Príprava, realizácia a prezentovanie UAT scenárov vrátane podpory počas akceptačného testovania.</li>
+          <li>Spolupráca s projektovým tímom a zákazníckou podporou pri analýze a riešení incidentov.</li>
+        </ul>
+      </article>
+
+      <!-- PRAVO: Nástroje -->
+      <article class="card exp-card">
+        <div class="exp-card__head">
+          <h3>Nástroje a technológie</h3>
+          <p class="muted">Stack, s ktorým pracujem najčastejšie.</p>
+        </div>
+
+        <div class="chips">
+          <span class="chip">JIRA (xRay)</span>
+          <span class="chip">Azure TFS</span>
+          <span class="chip">Confluence</span>
+          <span class="chip">VS Code</span>
+          <span class="chip">SoapUI</span>
+          <span class="chip">Postman</span>
+          <span class="chip">Selenium IDE</span>
+          <span class="chip">Cypress</span>
+          <span class="chip">Playwright</span>
+          <span class="chip">SQL (MS SQL)</span>
+          <span class="chip">XML</span>
+          <span class="chip">BrowserStack</span>
+          <span class="chip">UML</span>
+          <span class="chip">Figma</span>
+          <span class="chip">GitHub</span>
+          <span class="chip">ChatGPT</span>
+
+          <!-- ✅ Agile ako chip (široký) 
+          <span class="chip chip--wide">
+            <strong>Agile</strong>&nbsp;test plánovanie, sprint plánovanie, pravidelné meetingy, zosúladenie kvality a termínov.
+          </span>  -->
+        </div>
+      </article>
+    </div>
+
+    <!-- ✅ Timeline -->
+    <article class="card exp-timeline">
+      <div class="exp-card__head">
+        <h3>Výber z pracovnej praxe</h3>
+        <p class="muted">Kde som pôsobila a čo bolo v danom období kľúčové.</p>
+      </div>
+
+      <ol class="timeline">
+        <li class="timeline-item">
+          <div class="timeline-meta">
+            <span class="timeline-date">10/2018 – 03/2022<br>
+             2025 - súčasnosť</span>
+            <span class="timeline-place">Ditec, a.s.</span>
+          </div>
+          <div class="timeline-content">
+            <!--<div class="timeline-title">IT tester</div>
+            <p class="timeline-desc">
+              Príprava prostredí, testovacích scenárov a dát, bug reporting,
+              UAT a riešenie požiadaviek zákazníka.
+            </p>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-meta">
+            <span class="timeline-date">2024</span>
+            <span class="timeline-place">Systemhouse Solutions, AB</span>
+          </div>
+          <div class="timeline-content">
+            <!--<div class="timeline-title">IT tester</div>-->
+            <p class="timeline-desc">
+              Testovanie firmvéru, regresné testovanie a automatizácia testov na zariadeniach, validácia opráv chýb a nových funkcionalít počas vývojových cyklov.
+            </p>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-meta">
+            <span class="timeline-date">2022 – 2024</span>
+            <span class="timeline-place">United Classifieds, s.r.o.</span>
+          </div>
+          <div class="timeline-content">
+            <!--<div class="timeline-title">IT tester</div>-->
+            <p class="timeline-desc">
+              Manuálne testovanie, regresné a integračné testovanie inzertných webových portálov, práca s požiadavkami zákazníka a koncového používateľa.
+            </p>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-meta">
+            <span class="timeline-date">04/2022 – 09/2022</span>
+            <span class="timeline-place">NESS KE, s.r.o.</span>
+          </div>
+          <div class="timeline-content">
+            <!--<div class="timeline-title">IT tester</div>-->
+            <p class="timeline-desc">
+              Podpora kvality v development cykle, bug tracking, test scenáre a dáta.
+              Automatizovanie regresnej sady testov (Cypress) a dopĺňanie dát podľa požiadaviek používateľov.
+            </p>
+          </div>
+        </li>
+
+      </ol>
+    </article>
+  </div>
+</section>
+
+    <!-- SEK CIA 3: VZDELANIE A CERTIFIKÁCIE -->
+    <section id="vzdelanie" class="section section-alt">
+      <div class="container">
+        <h2>Vzdelávanie a certifikácie</h2>
+
+        <p class="lead">
+          Moje odborné zázemie tvorí ekonomické stredoškolské vzdelanie a viac než desaťročná prax v bankovníctve na pozíciách poradca klienta a pokladník.
+        </p>
+
+        <p class="lead">
+          Táto skúsenosť mi poskytla silné základy v práci s dátami, procesným myslení, zodpovednosti a komunikácii so zákazníkom, 
+          ktoré dnes aktívne využívam pri testovaní softvérových riešení.
+        </p>
+
+        <p class="lead">
+          Skúsenosti som doplnila aj prácou v e-commerce prostredí, kde som sa podieľala na správe objednávok, 
+          práci so systémami a riešení zákazníckych požiadaviek v online prostredí.
+        </p>
+
+        <p class="lead">
+          V roku 2019 som získala ISTQB CTFL certifikát a absolvovala som kurzy zamerané na Python, dátovú analýzu a základy machine learningu.
+        </p>
+        <p class="lead">
+          Tieto znalosti mi pomáhajú lepšie analyzovať testovacie dáta, hľadať súvislosti a podporovať kvalitu rozhodnutiami založenými na dátach.
+        </p>
+        <p class="muted">
+          Priebežne sa rozvíjam v automatizácii testovania a práci s nástrojmi pre QA.
+        </p>
+
+      <article class="card certs-card" id="certifikacie">
+  <div class="certs-head">
+    <h3>Certifikácie a kurzy</h3>
+    <p class="muted certs-sub">
+      Výber kurzov a certifikácií, ktoré som absolvovala (PDF otvára v novom okne).
+    </p>
+  </div>
+
+  <div class="table-wrap certs-table" role="region" aria-label="Tabuľka certifikácií" tabindex="0">
+    <table class="certs">
+      <thead>
+        <tr>
+          <th>Rok / mesiac</th>
+          <th>Program / certifikácia</th>
+          <th>Organizátor</th>
+          <th>Zameranie</th>
+          <th>Certifikát</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td data-label="Rok / mesiac"><span class="date-pill">04/2021</span></td>
+          <td data-label="Program / certifikácia"><strong>Woman UX Academy (WUXA)</strong></td>
+          <td data-label="Organizátor">AjTyvIT</td>
+          <td data-label="Zameranie">UX/UI základy, výskum, user journeys, prototypovanie (Figma)</td>
+          <td data-label="Certifikát">
+            <a href="certifikaty/WUXA.pdf" target="_blank" rel="noopener" class="pdf-link" aria-label="Otvoriť certifikát WUXA v PDF">
+              PDF
+            </a>
+          </td>
+        </tr>
+
+        <tr>
+          <td data-label="Rok / mesiac"><span class="date-pill">09/2020</span></td>
+          <td data-label="Program / certifikácia"><strong>Woman Python Academy (WPA)</strong></td>
+          <td data-label="Organizátor">AjTyvIT</td>
+          <td data-label="Zameranie">Python základy, OOP, Git, API, Web (Flask), základy testovania</td>
+          <td data-label="Certifikát">
+            <a href="certifikaty/WPA.pdf" target="_blank" rel="noopener" class="pdf-link" aria-label="Otvoriť certifikát WPA v PDF">
+              PDF
+            </a>
+          </td>
+        </tr>
+
+        <tr>
+          <td data-label="Rok / mesiac"><span class="date-pill">06/2020</span></td>
+          <td data-label="Program / certifikácia"><strong>Woman Data Academy (WDA)</strong></td>
+          <td data-label="Organizátor">AjTyvIT</td>
+          <td data-label="Zameranie">Dátová analýza, vizualizácia, Pandas / NumPy, základy ML</td>
+          <td data-label="Certifikát">
+            <a href="certifikaty/WDA.pdf" target="_blank" rel="noopener" class="pdf-link" aria-label="Otvoriť certifikát WDA v PDF">
+              PDF
+            </a>
+          </td>
+        </tr>
+
+        <tr>
+          <td data-label="Rok / mesiac"><span class="date-pill">10/2019</span></td>
+          <td data-label="Program / certifikácia"><strong>ISTQB® CTFL</strong></td>
+          <td data-label="Organizátor">ISTQB</td>
+          <td data-label="Zameranie">Teória, metódy, manažment a nástroje v testovaní</td>
+          <td data-label="Certifikát">
+            <a href="certifikaty/ISTQB_CTFL.pdf" target="_blank" rel="noopener" class="pdf-link" aria-label="Otvoriť certifikát ISTQB CTFL v PDF">
+              PDF
+            </a>
+          </td>
+        </tr>
+
+        <tr>
+          <td data-label="Rok / mesiac"><span class="date-pill">08/2018</span></td>
+          <td data-label="Program / certifikácia"><strong>Príprava na ISTQB</strong></td>
+          <td data-label="Organizátor">ITvkurze</td>
+          <td data-label="Zameranie">Základy softvérového testovania</td>
+          <td data-label="Certifikát"><span class="muted">—</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="muted">© <span id="year"></span> Marianna Ďurechová</div>
+
+      <div class="muted">
+        Kontakt:
+        <a href="mailto:durechovamarianna@gmail.com" class="footer-link">
+          durechovamarianna@gmail.com
+        </a>
+      </div>
+
+      <span class="footer-note muted">
+        Vytvorené v rámci kurzu
+        <a href="https://ajtyvit.sk/podujatia/zaklady-html-a-css/"
+           target="_blank"
+           rel="noopener"
+           title="Kurz Základy HTML a CSS – AjTyvIT"
+           class="footer-link footer-link--highlight">
+          Základy HTML a CSS (AjTyvIT)
+        </a>
+        s podporou AI
+      </span>
+    </div>
+  </footer>
+
+  <!-- ✅ Jeden spoločný script blok -->
+  <script>
+  // 1) Aktuálny rok
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  // 2) Force top iba keď NIE je hash (inak by si rozbíjala navigáciu na sekcie)
+  function forceTop() {
+    const prev = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    requestAnimationFrame(() => window.scrollTo(0, 0));
+    document.documentElement.style.scrollBehavior = prev || '';
+  }
+
+  window.addEventListener('load', () => {
+    if (!location.hash) forceTop();
+  });
+
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted && !location.hash) forceTop();
+  });
+
+  // 3) Active stav v navigácii + smooth scroll len pre existujúce sekcie
+  const nav = document.querySelector('.nav');
+  const navLinks = nav ? Array.from(nav.querySelectorAll('a[href^="#"]')) : [];
+
+  function setActive(id){
+    navLinks.forEach(link => {
+      link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
+    });
+  }
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      setActive(target.id);
+
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.pushState(null, '', href);
+    });
+  });
+
+  const sections = navLinks.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+
+  if ('IntersectionObserver' in window && sections.length) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    }, { threshold: 0.55 });
+    sections.forEach(sec => observer.observe(sec));
+  }
+
+  // 4) Infinite carousel - ok (ponechané)
+  document.querySelectorAll('.carousel').forEach((carousel) => {
+    const track = carousel.querySelector('.carousel-track');
+    if (!track) return;
+
+    if (!track.dataset.cloned) {
+      track.innerHTML += track.innerHTML;
+      track.dataset.cloned = "1";
+    }
+
+    requestAnimationFrame(() => {
+      carousel.scrollLeft = track.scrollWidth / 4;
+    });
+
+    let isDown = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+
+    const onPointerDown = (e) => {
+      isDown = true;
+      carousel.classList.add('is-dragging');
+      if (carousel.setPointerCapture && e.pointerId !== undefined) {
+        carousel.setPointerCapture(e.pointerId);
+      }
+      startX = e.clientX;
+      startScrollLeft = carousel.scrollLeft;
+    };
+
+    const onPointerMove = (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const walk = (e.clientX - startX) * 1.1;
+      carousel.scrollLeft = startScrollLeft - walk;
+      handleLoop();
+    };
+
+    const endDrag = () => {
+      isDown = false;
+      carousel.classList.remove('is-dragging');
+    };
+
+    carousel.addEventListener('pointerdown', onPointerDown, { passive: false });
+    carousel.addEventListener('pointermove', onPointerMove, { passive: false });
+    carousel.addEventListener('pointerup', endDrag);
+    carousel.addEventListener('pointercancel', endDrag);
+    carousel.addEventListener('pointerleave', endDrag);
+
+    carousel.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      carousel.scrollLeft += (Math.abs(e.deltaX) > Math.abs(e.deltaY)) ? e.deltaX : e.deltaY;
+      handleLoop();
+    }, { passive: false });
+
+    function handleLoop() {
+      const half = track.scrollWidth / 2;
+      if (carousel.scrollLeft < 2) carousel.scrollLeft += half;
+      else if (carousel.scrollLeft > half - 2) carousel.scrollLeft -= half;
+    }
+
+    carousel.addEventListener('scroll', handleLoop, { passive: true });
+  });
+</script>
+</body>
+</html>

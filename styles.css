@@ -1,0 +1,1336 @@
+/* -------------------------
+   Trendy pastel UI (čisté a moderné) – CLEAN & SAFE
+   (odstránené duplicity + opravené media queries)
+-------------------------- */
+
+:root{
+  --bg0: #fff7fb;
+  --bg1: #f5f7ff;
+  --bg2: #f3fffb;
+
+  --panel: rgba(255,255,255,.78);
+  --panel-strong: rgba(255,255,255,.90);
+
+  --text: #1f2330;
+  --muted: #5d6476;
+
+  --border: rgba(33, 39, 58, .14);
+  --border-strong: rgba(33, 39, 58, .20);
+  --shadow: 0 18px 50px rgba(38, 44, 64, .12);
+
+  --accent: #ff5fa2;
+  --accent2: #7c5cff;
+  --accent3: #CBB4DB;
+
+  --radius: 18px;
+  --radius-lg: 22px;
+  --max: 1100px;
+
+  --nav-bg: linear-gradient(135deg, rgba(34,193,167,.30), rgba(124,205,196,.30));
+  --nav-inner-bg: rgba(255,255,255,.55);
+  --nav-border: rgba(203, 180, 219, .55);
+
+  --nav-text: #1f2f2c;
+  --nav-text-muted: rgba(31,47,44,.70);
+
+  --nav-hover-bg: rgba(255,255,255,.55);
+  --nav-active-bg: rgba(255,255,255,.75);
+}
+
+*{ box-sizing: border-box; }
+
+html,body{ height: 100%; }
+html{ scroll-behavior: smooth; }
+
+body{
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.45;
+
+  background:
+    radial-gradient(900px 620px at 12% 8%, rgba(255,95,162,.28), transparent 60%),
+    radial-gradient(920px 640px at 88% 12%, rgba(124,92,255,.22), transparent 60%),
+    radial-gradient(980px 720px at 70% 92%, rgba(34,193,167,.18), transparent 62%),
+    linear-gradient(135deg, #fff6fb 0%, #f6f7ff 35%, #f2fffb 100%);
+}
+
+a{ color: inherit; text-decoration: none; }
+img{ max-width: 100%; display: block; }
+
+a:focus-visible{
+  outline: 2px solid rgba(124,92,255,.55);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.container{
+  width: min(var(--max), calc(100% - 40px));
+  margin: 0 auto;
+}
+
+/* Accessibility helpers */
+.skip-link{
+  position:absolute;
+  left:-999px;
+  top:10px;
+}
+.skip-link:focus{
+  left:10px;
+  z-index:9999;
+  background:#fff;
+  padding:8px 10px;
+  border-radius:12px;
+  border:1px solid rgba(0,0,0,.15);
+}
+
+.sr-only{
+  position:absolute;
+  width:1px;height:1px;
+  padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);
+  white-space:nowrap;border:0;
+}
+
+/* -------------------------
+   HEADER + NAV
+-------------------------- */
+.site-header{
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+  backdrop-filter: blur(10px);
+}
+
+.header-inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  flex-wrap: wrap;
+}
+
+.brand{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.brand-dot{
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #22c1a7, #7ccdc4);
+  box-shadow: 0 0 0 6px rgba(0,0,0,.10);
+}
+
+.brand-name{
+  color: #000;
+  font-weight: 900;
+}
+
+.brand-role{
+  color: var(--nav-text-muted);
+}
+
+/* NAV – finálna verzia (GRID) */
+.nav{
+  margin-left: auto;
+
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  gap: 8px;
+
+  align-items: center;
+  justify-content: end;
+
+  padding: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--nav-border);
+  background: var(--nav-inner-bg);
+  box-shadow: 0 10px 26px rgba(31,47,44,.14);
+}
+
+.nav a{
+  color: var(--nav-text);
+  white-space: nowrap;
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 800;
+  font-size: .92rem;
+  transition: background .2s ease, transform .2s ease, color .2s ease;
+}
+
+.nav a:hover{
+  background: var(--nav-hover-bg);
+  transform: translateY(-1px);
+}
+
+.nav a.is-active{
+  background: var(--nav-active-bg);
+  box-shadow: 0 6px 16px rgba(216,171,218,.45);
+}
+
+.nav .nav-linkedin{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 34px;
+  padding: 0;
+  color: #0A66C2;
+}
+.nav .nav-linkedin:hover{ color: #084d96; }
+.linkedin-icon{ display:block; }
+
+/* Tablet */
+@media (max-width: 900px){
+  .nav{
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, max-content);
+    justify-content: center;
+    width: 100%;
+  }
+  .nav .nav-linkedin{
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+}
+
+/* Mobile */
+@media (max-width: 520px){
+  .nav{
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .nav a{ text-align: center; }
+}
+
+/* -------------------------
+   SEKCIE + KARTY
+-------------------------- */
+.section{
+  padding: 18px 0;
+  scroll-margin-top: 80px; /* default pre sticky header */
+}
+
+.section-alt{
+  background: linear-gradient(180deg, rgba(255,255,255,.0), rgba(255,255,255,.45), rgba(255,255,255,.0));
+  border-top: 1px solid rgba(255,255,255,.75);
+  border-bottom: 1px solid rgba(33,39,58,.06);
+}
+
+.card{
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 50px rgba(38,44,64,.10);
+  padding: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.72));
+  backdrop-filter: blur(10px);
+}
+
+.card + .card{ margin-top: 12px; }
+
+h1{ margin: 0 0 10px 0; }
+h2{
+  margin: 0 0 8px 0;
+  font-size: clamp(1.25rem, 2.4vw, 1.95rem);
+  letter-spacing: .2px;
+}
+h3{
+  margin: 0 0 8px 0;
+  font-size: 1.1rem;
+}
+
+.lead{
+  margin: 0 0 18px 0;
+  color: rgba(31,35,48,.86);
+}
+
+.muted{ color: var(--muted); }
+
+/* Buttons */
+.btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,95,162,.22);
+  background: linear-gradient(135deg, rgba(255,95,162,.18), rgba(124,92,255,.12));
+  color: var(--text);
+  font-weight: 800;
+  box-shadow: 0 10px 26px rgba(255,95,162,.10);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.btn:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(124,92,255,.14);
+}
+.btn-ghost{
+  border-color: rgba(33,39,58,.16);
+  background: rgba(255,255,255,.55);
+  font-weight: 700;
+}
+.btn-ghost:hover{
+  background: linear-gradient(135deg, rgba(255,95,162,.22), rgba(124,92,255,.18));
+  border-color: rgba(255,95,162,.35);
+}
+
+/* -------------------------
+   RECOMMEND layout (Moje naj aj Odporúčané)
+-------------------------- */
+.recommend-card{ margin-top: 18px; }
+
+.recommend-grid{
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.recommend-text p{ margin: 10px 0; }
+
+/* pravý stĺpec */
+.recommend-media{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* -------------------------
+   PILLS
+-------------------------- */
+.pill-row{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.pill{
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(124,92,255,.22);
+  background: rgba(124,92,255,.10);
+  font-weight: 750;
+  color: rgba(31,35,48,.90);
+}
+
+/* striedanie odtieňov */
+.pill-row .pill:nth-child(3n+1){
+  background: rgba(255,95,162,.10);
+  border-color: rgba(255,95,162,.22);
+}
+.pill-row .pill:nth-child(3n+2){
+  background: rgba(34,193,167,.10);
+  border-color: rgba(34,193,167,.22);
+}
+.pill-row .pill:nth-child(3n){
+  background: rgba(124,92,255,.10);
+  border-color: rgba(124,92,255,.22);
+}
+
+/* -------------------------
+   PERSONAL PHOTO
+-------------------------- */
+.personal-photo{
+  margin: 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.personal-photo--half img{
+  width: 50%;
+  max-width: 260px;
+  min-width: 180px;
+  height: auto;
+
+  border-radius: 18px;
+  border: 1px solid rgba(124,92,255,.18);
+  background: rgba(255,255,255,.65);
+  box-shadow: 0 10px 26px rgba(38,44,64,.14);
+  object-fit: cover;
+}
+
+.personal-photo figcaption{ font-size: .95rem; }
+
+/* -------------------------
+   CAROUSEL
+-------------------------- */
+.recommend-carousel{ overflow: hidden; }
+
+.carousel{
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+}
+
+.carousel::-webkit-scrollbar{ height: 6px; }
+.carousel::-webkit-scrollbar-thumb{
+  background: rgba(124,92,255,.35);
+  border-radius: 999px;
+}
+
+.carousel-track{
+  display: flex;
+  gap: 12px;
+}
+
+.carousel-track img{
+  width: 220px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 18px;
+  scroll-snap-align: start;
+
+  border: 1px solid rgba(124,92,255,.18);
+  background: rgba(255,255,255,.65);
+  box-shadow: 0 10px 26px rgba(38,44,64,.14);
+}
+
+/* Infinite carousel – kurzor + jemnosť */
+.carousel{ cursor: grab; user-select: none; }
+.carousel:active{ cursor: grabbing; }
+.carousel-track, .carousel img{ user-select: none; -webkit-user-drag: none; }
+.carousel.is-dragging{ scroll-snap-type: none !important; }
+
+/* -------------------------
+   FOOTER
+-------------------------- */
+.site-footer{
+  margin-top: 32px;
+  padding: 14px 0;
+  background: var(--nav-bg);
+  border-top: 1px solid rgba(145,219,210,.7);
+  backdrop-filter: blur(10px);
+}
+
+.footer-inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  padding: 10px 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(31,26,51,.25);
+
+  background: rgba(255,255,255,.35);
+  box-shadow: 0 12px 28px rgba(31,26,51,.18);
+}
+
+.site-footer,
+.site-footer a{ color: var(--nav-text); }
+.site-footer .muted{ color: var(--nav-text-muted); }
+
+.footer-link--highlight{
+  color: #2563eb;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid currentColor;
+}
+.footer-link--highlight:hover{ color: #1d4ed8; }
+
+/* -------------------------
+   HERO (flip karta)
+-------------------------- */
+.hero{
+  display: grid;
+  grid-template-columns: 1.35fr .9fr;
+  gap: 16px;
+  align-items: start;
+
+  outline: 1px solid rgba(255,95,162,.10);
+  outline-offset: 6px;
+}
+
+.hero-text p{ margin: 10px 0; }
+
+.hero-photo{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-cta{
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.flip-card{
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 16 / 10;
+  perspective: 1000px;
+  border-radius: 18px;
+  outline: none;
+}
+
+.flip-inner{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .7s ease;
+  border-radius: 18px;
+}
+
+.flip-card:hover .flip-inner,
+.flip-card:focus-within .flip-inner{
+  transform: rotateY(180deg);
+}
+
+.flip-front,
+.flip-back{
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  overflow: hidden;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  border: 1px solid rgba(124,92,255,.18);
+  background: rgba(255,255,255,.55);
+}
+
+.flip-front img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.flip-back{
+  transform: rotateY(180deg);
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,
+    rgba(255,95,162,.16),
+    rgba(124,92,255,.12),
+    rgba(34,193,167,.12)
+  );
+}
+
+.avatar{
+  text-align: center;
+  color: rgba(31,35,48,.92);
+}
+
+.avatar-photo{
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  overflow: hidden;
+
+  display: grid;
+  place-items: center;
+
+  background: rgba(255,255,255,.65);
+  border: 1px solid rgba(255,95,162,.25);
+  box-shadow:
+    0 0 0 6px rgba(255,255,255,.45),
+    0 14px 30px rgba(124,92,255,.18);
+}
+
+.avatar-photo img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  filter: contrast(1.04) saturate(1.05);
+}
+
+.avatar-wave{
+  font-size: 28px;
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: wave 1.6s ease-in-out infinite;
+  margin: 8px 0 4px;
+}
+
+@keyframes wave{
+  0%{ transform: rotate(0deg); }
+  10%{ transform: rotate(14deg); }
+  20%{ transform: rotate(-8deg); }
+  30%{ transform: rotate(14deg); }
+  40%{ transform: rotate(-4deg); }
+  50%{ transform: rotate(10deg); }
+  60%{ transform: rotate(0deg); }
+  100%{ transform: rotate(0deg); }
+}
+
+.avatar-text{
+  font-weight: 800;
+  font-size: .95rem;
+  opacity: .9;
+}
+
+@media (hover: hover) and (pointer: fine){
+  .flip-card{
+    transition: transform .4s ease, box-shadow .4s ease;
+  }
+  .flip-card:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(38,44,64,.14);
+  }
+}
+
+/* -------------------------
+   BOOKS (knihy)
+-------------------------- */
+.books-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+.book-card{
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 12px;
+  align-items: center;
+
+  padding: 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(124,92,255,.18);
+  background: rgba(255,255,255,.62);
+  box-shadow: 0 10px 26px rgba(38,44,64,.10);
+
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.book-card:hover{
+  transform: translateY(-2px);
+  border-color: rgba(34,193,167,.28);
+  box-shadow: 0 14px 34px rgba(38,44,64,.14);
+}
+
+.book-card:focus-visible{
+  outline: 2px solid rgba(34,193,167,.55);
+  outline-offset: 3px;
+}
+
+.book-cover{
+  width: 84px;
+  height: 110px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(33,39,58,.10);
+  background: rgba(255,255,255,.7);
+  box-shadow: 0 10px 22px rgba(38,44,64,.12);
+}
+
+.book-cover img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.book-meta{ min-width: 0; }
+
+.book-title{
+  font-weight: 900;
+  letter-spacing: .2px;
+  margin-bottom: 2px;
+  line-height: 1.15;
+}
+
+.book-author{
+  font-weight: 750;
+  margin-bottom: 6px;
+}
+
+.book-note{
+  color: rgba(31,35,48,.86);
+  font-size: .92rem;
+  line-height: 1.35;
+}
+
+/* -------------------------
+   TABLES – základ (nech sa nič nepokazí)
+-------------------------- */
+.table-wrap{
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* -------------------------
+   CERTIFIKÁCIE – tabuľka (desktop) + karty (mobile)
+-------------------------- */
+.certs-head{
+  display:flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.certs-sub{ margin: 0; }
+
+.certs-table{
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 16px;
+  border: 1px solid rgba(33, 39, 58, .10);
+  background: rgba(255,255,255,.55);
+  box-shadow: 0 10px 26px rgba(38,44,64,.08);
+  padding: 8px;
+}
+
+table.certs{
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 820px;
+}
+
+table.certs thead th{
+  text-align: left;
+  font-size: .88rem;
+  letter-spacing: .2px;
+  color: rgba(31,35,48,.85);
+  padding: 10px 10px;
+  border-bottom: 1px solid rgba(33,39,58,.10);
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,.85);
+  backdrop-filter: blur(8px);
+  z-index: 1;
+}
+
+table.certs tbody td{
+  padding: 12px 10px;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(33,39,58,.08);
+}
+
+table.certs tbody tr:last-child td{ border-bottom: none; }
+
+table.certs tbody tr{
+  transition: background .15s ease;
+  background: rgba(255,255,255,0);
+}
+table.certs tbody tr:hover{ background: rgba(124,92,255,.06); }
+
+.date-pill{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(124,92,255,.22);
+  background: rgba(124,92,255,.10);
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+/* PDF button */
+.pdf-link{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(124,92,255,.28);
+  background: rgba(124,92,255,.12);
+  font-weight: 900;
+  min-width: 54px;
+}
+.pdf-link:hover{
+  background: rgba(255,95,162,.14);
+  border-color: rgba(255,95,162,.30);
+}
+
+/* -------------------------
+   CHIPS (nástroje) – jednotná definícia
+-------------------------- */
+.chips{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.chip{
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(124,92,255,.22);
+  background: rgba(124,92,255,.10);
+  font-weight: 750;
+  color: rgba(31,35,48,.90);
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.chips .chip:nth-child(3n+1){
+  background: rgba(255,95,162,.10);
+  border-color: rgba(255,95,162,.22);
+}
+.chips .chip:nth-child(3n+2){
+  background: rgba(34,193,167,.10);
+  border-color: rgba(34,193,167,.22);
+}
+.chips .chip:nth-child(3n){
+  background: rgba(124,92,255,.10);
+  border-color: rgba(124,92,255,.22);
+}
+
+.chips .chip--wide{
+  flex-basis: 100%;
+  white-space: normal;
+  line-height: 1.35;
+  padding: 10px 12px;
+}
+
+/* -------------------------
+   EXPERIENCE (skúsenosti) + TIMELINE
+-------------------------- */
+.section-head{ margin-bottom: 10px; }
+
+.exp-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: stretch;
+  margin-top: 12px;
+}
+
+.exp-card__head{
+  display: grid;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.exp-card__head p{ margin: 0; }
+
+.exp-list{
+  margin: 0;
+  padding-left: 18px;
+}
+.exp-list li{ margin: 10px 0; }
+
+.exp-timeline{ margin-top: 12px; }
+
+.timeline{
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  position: relative;
+}
+
+.timeline::before{
+  content:"";
+  position:absolute;
+  left: 14px;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(124,92,255,.22),
+    rgba(34,193,167,.18),
+    rgba(255,95,162,.18)
+  );
+  border-radius: 999px;
+}
+
+.timeline-item{
+  position: relative;
+  padding-left: 44px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.timeline-item::before{
+  content:"";
+  position:absolute;
+  left: 6px;
+  top: 18px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.85);
+  border: 2px solid rgba(124,92,255,.35);
+  box-shadow: 0 10px 22px rgba(38,44,64,.10);
+}
+
+.timeline-meta{
+  display:flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+/* timeline-date = 2 riadky (badge) */
+.timeline-date{
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(33,39,58,.10);
+  background: rgba(255,255,255,.55);
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+.timeline-place{
+  color: rgba(31,35,48,.80);
+  font-weight: 800;
+}
+
+.timeline-content{
+  border: 1px solid rgba(33,39,58,.10);
+  background: rgba(255,255,255,.62);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 10px 26px rgba(38,44,64,.08);
+}
+
+.timeline-title{
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.timeline-desc{
+  margin: 0;
+  color: rgba(31,35,48,.86);
+  line-height: 1.45;
+}
+
+@media (hover:hover) and (pointer:fine){
+  .timeline-content{
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  .timeline-item:hover .timeline-content{
+    transform: translateY(-2px);
+    border-color: rgba(34,193,167,.22);
+    box-shadow: 0 14px 34px rgba(38,44,64,.12);
+  }
+}
+
+/* -------------------------
+   RESPONSIVE – finálne, bez chýb
+-------------------------- */
+@media (max-width: 760px){
+  /* certs table -> cards */
+  .certs-table{
+    overflow: visible;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  table.certs{
+    min-width: 0;
+    border-collapse: separate;
+    border-spacing: 0 12px;
+  }
+
+  table.certs thead{ display: none; }
+
+  table.certs tbody tr{
+    display: block;
+    border-radius: 18px;
+    border: 1px solid rgba(124,92,255,.18);
+    background: rgba(255,255,255,.78);
+    box-shadow: 0 10px 24px rgba(38,44,64,.08);
+    overflow: hidden;
+  }
+
+  table.certs tbody td{
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(33,39,58,.08);
+  }
+
+  table.certs tbody td:last-child{ border-bottom: none; }
+
+  table.certs tbody td::before{
+    content: attr(data-label);
+    font-weight: 900;
+    color: rgba(31,35,48,.82);
+  }
+
+  table.certs tbody td[data-label="Certifikát"]{
+    grid-template-columns: 1fr;
+  }
+  table.certs tbody td[data-label="Certifikát"]::before{
+    margin-bottom: 6px;
+  }
+  .pdf-link{ width: fit-content; }
+}
+
+@media (max-width: 700px){
+  .section{ scroll-margin-top: 140px; } /* vyšší header na mobile */
+
+  .recommend-grid{ grid-template-columns: 1fr; }
+
+  .personal-photo--half img{
+    width: 100%;
+    max-width: 320px;
+    min-width: 0;
+  }
+
+  .carousel-track img{
+    width: 180px;
+    height: 220px;
+  }
+
+  .hero{ grid-template-columns: 1fr; }
+
+  .books-grid{ grid-template-columns: 1fr; }
+  .book-card{ grid-template-columns: 92px 1fr; }
+  .book-cover{ width: 92px; height: 122px; }
+
+  .exp-grid{ grid-template-columns: 1fr; }
+
+  .chip{ white-space: normal; }
+}
+
+@media (max-width: 520px){
+  .timeline-item{ padding-left: 38px; }
+  .timeline::before{ left: 12px; }
+  .timeline-item::before{ left: 4px; }
+}
+
+.carousel { touch-action: pan-y; }
+
+@media (prefers-reduced-motion: reduce){
+  *{ scroll-behavior: auto !important; }
+  .book-card, .timeline-content { transition: none !important; }
+}
+
+/* jemnejší hover + "glow" okolo karty */
+.book-card{
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+}
+
+/* jemný gradient “shine” */
+.book-card::after{
+  content:"";
+  position:absolute;
+  inset:-40%;
+  background: radial-gradient(circle at 20% 10%, rgba(255,255,255,.55), transparent 55%);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .22s ease, transform .22s ease;
+  pointer-events:none;
+}
+
+@media (hover:hover) and (pointer:fine){
+  .book-card{
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+
+  .book-card:hover{
+    transform: translateY(-3px);
+    border-color: rgba(34,193,167,.28);
+    box-shadow: 0 16px 40px rgba(38,44,64,.14);
+  }
+
+  .book-card:hover::after{
+    opacity: .55;
+    transform: translateY(0);
+  }
+
+  /* obrázok nech sa mierne “nadýchne” */
+  .book-cover img{
+    transition: transform .22s ease;
+  }
+  .book-card:hover .book-cover img{
+    transform: scale(1.03);
+  }
+}
+
+/* =========================
+   MIESTA – layout (Korňa hore, Praha pod ňou)
+========================= */
+.places-stack{
+  display: grid;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.place-card{
+  border: 1px solid rgba(124,92,255,.18);
+  background: rgba(255,255,255,.70);
+  border-radius: 18px;
+  box-shadow: 0 10px 26px rgba(38,44,64,.10);
+  padding: 14px;
+}
+
+.place-head{
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.place-badge{
+  width: 96px;
+  height: 96px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(33,39,58,.10);
+  box-shadow: 0 10px 22px rgba(38,44,64,.10);
+  background: rgba(255,255,255,.6);
+}
+
+.place-badge img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.place-title{
+  font-weight: 950;
+  letter-spacing: .2px;
+  line-height: 1.1;
+  margin-bottom: 2px;
+}
+
+.place-sub{
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.place-text{
+  margin: 0;
+  color: rgba(31,35,48,.88);
+}
+
+/* jemný hover efekt */
+@media (hover:hover) and (pointer:fine){
+  .place-card{
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  .place-card:hover{
+    transform: translateY(-2px);
+    border-color: rgba(34,193,167,.28);
+    box-shadow: 0 14px 34px rgba(38,44,64,.14);
+  }
+}
+
+/* video + mapa vedľa seba na desktop, pod seba na mobile */
+.place-media{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* univerzálny embed box */
+.embed{
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(124,92,255,.18);
+  background: rgba(255,255,255,.6);
+  box-shadow: 0 10px 26px rgba(38,44,64,.10);
+}
+
+.embed iframe{
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* správny pomer strán */
+.embed--video{ aspect-ratio: 16 / 9; }
+.embed--map{ aspect-ratio: 16 / 10; }
+
+/* Praha galéria */
+.place-gallery{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.place-gallery img{
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid rgba(124,92,255,.14);
+  box-shadow: 0 10px 22px rgba(38,44,64,.08);
+}
+
+/* Praha tipy */
+.place-tips{
+  margin: 10px 0 0;
+  padding-left: 18px;
+}
+.place-tips li{
+  margin: 8px 0;
+}
+
+/* mobile */
+@media (max-width: 700px){
+  .place-head{
+    grid-template-columns: 1fr;
+  }
+  .place-badge{
+    width: 100%;
+    height: 160px;
+  }
+  .place-media{
+    grid-template-columns: 1fr;
+  }
+  .place-gallery{
+    grid-template-columns: 1fr;
+  }
+  .place-gallery img{
+    height: 210px;
+  }
+}
+
+.embed {
+  margin-top: 12px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(124,92,255,.18);
+  background: #000;
+  box-shadow: 0 10px 26px rgba(38,44,64,.12);
+}
+
+.embed iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  display: block;
+}
+
+/* --- Video embed s coverom (bez “chyba 153” obrazovky) --- */
+.video-card{
+  margin-top: 12px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(124,92,255,.18);
+  background: rgba(255,255,255,.55);
+  box-shadow: 0 10px 26px rgba(38,44,64,.10);
+  position: relative;
+}
+
+.video-cover{
+  all: unset;
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  position: relative;
+}
+
+.video-cover img{
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.video-play{
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.video-play::before{
+  content: "";
+  width: 62px;
+  height: 62px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.55);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.25);
+}
+
+.video-play::after{
+  content: "";
+  position: absolute;
+  width: 0; height: 0;
+  border-left: 18px solid #fff;
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  transform: translateX(3px);
+}
+
+.video-hint{
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.72);
+  border: 1px solid rgba(33,39,58,.10);
+  font-weight: 850;
+  font-size: .9rem;
+}
+
+.video-frame{
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #111;
+}
+
+.video-frame iframe{
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.video-fallback{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px;
+  font-weight: 850;
+  border-top: 1px solid rgba(33,39,58,.08);
+  background: rgba(255,255,255,.65);
+}
+
+/* jemný hover */
+@media (hover:hover) and (pointer:fine){
+  .video-card{ transition: transform .18s ease, box-shadow .18s ease; }
+  .video-card:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px rgba(38,44,64,.14);
+  }
+  .video-cover img{ transition: transform .25s ease; }
+  .video-card:hover .video-cover img{ transform: scale(1.02); }
+}
